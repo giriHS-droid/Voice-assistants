@@ -1,0 +1,365 @@
+# =========================================================
+# JARVIS AI - ULTRA ADVANCED VOICE ASSISTANT
+# =========================================================
+
+import speech_recognition as sr
+import pyttsx3
+import webbrowser
+import datetime
+import wikipedia
+import pywhatkit
+import os
+import random
+
+
+# =========================================================
+# AI VOICE ENGINE
+# =========================================================
+
+engine = pyttsx3.init()
+
+voices = engine.getProperty('voices')
+
+engine.setProperty('voice', voices[0].id)
+
+engine.setProperty('rate', 175)
+
+# =========================================================
+# SPEAK FUNCTION
+# =========================================================
+
+def speak(text):
+
+    print(f"\n🤖 JARVIS : {text}")
+
+    engine.say(text)
+
+    engine.runAndWait()
+
+# =========================================================
+# WISH USER
+# =========================================================
+
+def wish_me():
+
+    hour = datetime.datetime.now().hour
+
+    if hour >= 0 and hour < 12:
+        speak("Good Morning Boss")
+
+    elif hour >= 12 and hour < 24:
+        speak("Good Afternoon Boss")
+
+    else:
+        speak("Good Evening Boss")
+
+    speak("Jarvis Artificial Intelligence Activated")
+
+# =========================================================
+# TAKE VOICE COMMAND
+# =========================================================
+
+def take_command():
+
+    command = ""
+
+    try:
+
+        with sr.Microphone() as source:
+
+            print("\n🎤 Listening...")
+
+            voice = sr.Recognizer()
+
+            voice.adjust_for_ambient_noise(source)
+
+            audio = voice.listen(source)
+
+            print("🔍 Recognizing...")
+
+            command = voice.recognize_google(audio)
+
+            command = command.lower()
+
+            print(f"🗣️ You Said : {command}")
+
+    except:
+
+        print("❌ Voice Not Clear")
+
+    return command
+
+# =========================================================
+# START AI
+# =========================================================
+
+wish_me()
+
+# =========================================================
+# MAIN LOOP
+# =========================================================
+
+while True:
+
+    command = take_command()
+
+    # =====================================================
+    # TIME
+    # =====================================================
+
+    if "time" in command:
+
+        time_now = datetime.datetime.now().strftime("%I:%M %p")
+
+        speak(f"The current time is {time_now}")
+
+    # =====================================================
+    # DATE
+    # =====================================================
+
+    elif "date" in command:
+
+        today = datetime.datetime.now().strftime("%d %B %Y")
+
+        speak(f"Today's date is {today}")
+
+    # =====================================================
+    # OPEN YOUTUBE
+    # =====================================================
+
+    elif "open youtube" in command:
+
+        speak("Opening YouTube")
+
+        webbrowser.open("https://www.youtube.com")
+
+    # =====================================================
+    # OPEN GOOGLE
+    # =====================================================
+
+    elif "open google" in command:
+
+        speak("Opening Google")
+
+        webbrowser.open("https://www.google.com")
+
+    # =====================================================
+    # OPEN CHATGPT
+    # =====================================================
+
+    elif "open chat gpt" in command:
+
+        gpt = command.replace("open chat gpt ", "")
+
+        speak("Opening Chat GPT")
+
+        webbrowser.open("https://chat.openai.com")
+
+    # =====================================================
+    # OPEN INSTAGRAM
+    # =====================================================
+
+    elif "open instagram" in command:
+
+        speak("Opening Instagram")
+
+        webbrowser.open("https://www.instagram.com")
+
+    # =====================================================
+    # PLAY SONG
+    # =====================================================
+
+    elif "play" in command:
+
+        song = command.replace("play", "")
+
+        speak(f"Playing {song}")
+
+        pywhatkit.playonyt(song)
+
+    # =====================================================
+    # WIKIPEDIA SEARCH
+    # =====================================================
+
+    elif "who is" in command:
+
+        person = command.replace("who is", "")
+
+        info = wikipedia.summary(person, 2)
+
+        speak(info)
+
+    # =====================================================
+    # SEARCH GOOGLE
+    # =====================================================
+
+    elif "hey jarvis" in command:
+
+        search = command.replace("hey jarvis", "")
+
+        speak(f"Searching {search}")
+
+        webbrowser.open(f"https://www.google.com/search?q={search}")
+
+    # =====================================================
+    # OPEN NOTEPAD
+    # =====================================================
+
+    elif "open notepad" in command:
+
+        speak("Opening Notepad")
+
+        os.system("notepad")
+
+    # =====================================================
+    # OPEN CALCULATOR
+    # =====================================================
+
+    elif "open calculator" in command:
+
+        speak("Opening Calculator")
+
+        os.system("calc")
+
+
+
+    #======================================================
+    #  GAMES
+    #======================================================
+
+    elif "open games" in command:
+
+        game = command.replace("open games", "")
+
+        speak(f"Opening poki games for  {game}")
+
+        url = f"https://poki.com {game}"
+
+        webbrowser.open(url)
+
+
+
+    # =====================================================
+    # SYSTEM STATUS
+    # =====================================================
+
+    elif "system status" in command:
+
+        speak("All systems are running perfectly boss")
+
+    # =====================================================
+    # HOW ARE YOU
+    # =====================================================
+
+    elif "how are you" in command:
+
+        replies = [
+            "I am fine boss",
+            "All systems operational",
+            "I am working perfectly"
+        ]
+
+        speak(random.choice(replies))
+
+    # =====================================================
+    # GOOGLE MAP NAVIGATION
+    # =====================================================
+
+    elif "go to" in command:
+
+        place = command.replace("go to", "")
+
+        speak(f"Opening Google Maps for {place}")
+
+        url = f"https://www.google.com/maps/place/{place}"
+
+        webbrowser.open(url)
+
+    #=====================================================
+    #MOVIE
+    #======================================================
+
+    elif "watch movies" in command:
+
+        print("If you want to Download movie video free press 1")
+
+        print("If you want to watch movie in prime press 2")
+
+        a = input("Enter your choice : ")
+
+        if a == "1":
+
+            print("Great!!!! You choose free movie download platform")
+
+            speak("Loading Isaimini  ")
+
+            url = "https://www.isaimini.spot/"
+
+            webbrowser.open(url)
+
+
+        elif a == "2":
+
+            print("Amazing!!!! You choose Prime Movie Platform")
+
+            speak("Loading Amazon Prime Video  ")
+
+            url = "https://www.primevideo.com/"
+
+            webbrowser.open(url)
+
+
+        else:
+
+            print("Invalid Choice")
+
+            speak("Invalid Choice")
+
+
+    #=====================================================
+    #FLIPKART
+    #=====================================================
+
+    elif "open flipkart search" in command:
+
+        flipkart = command.replace("open flipkart search ", "")
+
+        speak(f"Opening Flipkart {flipkart}")
+
+        webbrowser.open(f"https://www.flipkart.com/search?q= {flipkart}")
+
+    # =====================================================
+    # AMAZONNN
+    # =====================================================
+
+    elif "open amazon search " in command :
+
+        amazon = command.replace("open amazon search ", "")
+
+        speak(f"Opening Amazon  {amazon}")
+
+        webbrowser.open(f"https://www.amazon.in/s?k= {amazon}")
+
+    # =====================================================
+    # EXIT
+    # =====================================================
+
+    elif "exit" in command or "shutdown" in command:
+
+        speak("Shutting Down Jarvis")
+        speak("Goodbye Boss")
+
+        break
+
+    # =====================================================
+    # UNKNOWN COMMAND
+    # =====================================================
+
+
+
+    elif command != "":
+        speak("Sorry Boss, I did not understand")
+
+# =========================================================
+# END
+# =========================================================
